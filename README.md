@@ -2,11 +2,17 @@
 
 給中學各科老師的教學遊戲與製作工坊。打開就能玩，也可以請 AI 改成自己科目的內容。
 
+**線上直接玩：<https://kcislk-digital-development-center.github.io/AI-Playground/>**
+
 ## 開始玩
+
+用 Chrome 或 Edge 打開上面的網址就能玩。
+
+想在沒有網路的教室玩，或想改成自己的內容，就下載一份：
 
 1. 按這個頁面右上方綠色的 **Code**，選 **Download ZIP**。
 2. 在下載的 ZIP 上按右鍵，選「解壓縮全部」。
-3. 打開資料夾，按兩下 `index.html`。用 Chrome 或 Edge，不需要連網路，也不用安裝。
+3. 打開資料夾，按兩下 `index.html`，用 Chrome 或 Edge 開啟。不需要連網路，也不用安裝。
 
 ## 六款遊戲
 
