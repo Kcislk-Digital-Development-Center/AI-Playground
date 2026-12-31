@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="../../shared/icon.svg"><title>黑水溝｜AI 教學遊樂場</title>
+<link rel="stylesheet" href="../../lib/leaflet.css">
+<link rel="stylesheet" href="../../shared/pg.css">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="fonts-fix.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<canvas id="tint" aria-hidden="true"></canvas>
+<div id="scroll" aria-hidden="true"><i class="rod"></i><canvas id="look"></canvas><i class="rod"></i></div>
+<div id="when"></div>
+<nav id="corner">
+  <button id="bSnd"></button><button id="bRe"></button><button id="bT"></button><a id="bHome" href="../../index.html"></a>
+</nav>
+<canvas id="compass" aria-hidden="true"></canvas>
+<div id="gear"></div>
+<div id="big" aria-hidden="true"></div>
+<div id="dock"><div id="acts"></div><div id="talk" role="status" aria-live="polite"><p></p></div></div>
+<section id="title" class="sheet"><canvas id="ttl"></canvas><div class="intro"><button id="go" class="tag main"></button></div></section>
+<section id="months" class="sheet" hidden></section>
+<section id="harbor" hidden><canvas id="hb" tabindex="0"></canvas></section>
+<section id="why" hidden><div id="wMon" role="group"></div><div id="wTog" role="group"></div></section>
+<section id="end" hidden></section>
+<div id="veil"></div>
+<noscript>這款遊戲需要開啟 JavaScript。</noscript>
+<script src="../../lib/leaflet.js"></script>
+<script src="../../shared/pg.js"></script><script src="../../shared/tech-data.js"></script>
+<script src="coast.js"></script>
+<script src="data.js"></script>
+<script src="teacher.js"></script>
+<script src="art.js"></script>
+<script src="sound.js"></script>
+<script src="harbor.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

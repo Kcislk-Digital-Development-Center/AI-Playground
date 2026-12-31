@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="../../shared/icon.svg"><title>誰教壞了AI</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="../../shared/pg.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="map" aria-hidden="true"></canvas>
+<main id="stage" aria-live="polite"></main>
+<div id="ver" hidden></div>
+<div id="radio" hidden><svg viewBox="0 0 40 64" aria-hidden="true"><path d="M27 2h5v18h-5z" fill="#1d211c"/><rect x="5" y="18" width="30" height="44" rx="5" fill="#2d332a"/><rect x="9" y="23" width="22" height="9" rx="1" fill="#9db08a"/><path d="M10 39h20M10 44h20M10 49h20M10 54h20" stroke="#12150f" stroke-width="2.4"/><circle cx="12" cy="17" r="4" fill="#e8641b"/></svg><p></p></div>
+<nav id="tools" aria-label="遊戲選項">
+<button id="bSound" title="聲音"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9z"/><path class="w" d="M16 8c2 2 2 6 0 8M18.5 5.5c4 4 4 9 0 13" fill="none"/></svg><span>聲音</span></button>
+<button id="bRe" title="重新開始"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.3-5.2" fill="none"/><path d="M20 2v6h-6z"/></svg><span>重新開始</span></button>
+<button id="bTeach" title="給老師"><svg viewBox="0 0 24 24"><path d="M3 5c4-1.5 7-.5 9 1.5C14 4.5 17 3.5 21 5v14c-4-1.5-7-.5-9 1.5C10 18.5 7 17.5 3 19z" fill="none"/><path d="M12 6.5v14" fill="none"/></svg><span>給老師</span></button>
+<a id="bHome" href="../../index.html" title="回遊樂場"><svg viewBox="0 0 24 24"><path d="M3 12 12 4l9 8M6 10v10h12V10" fill="none"/></svg><span>回遊樂場</span></a>
+</nav>
+<noscript>這個遊戲需要開啟瀏覽器的 JavaScript。</noscript>
+<script src="../../shared/pg.js"></script><script src="../../shared/tech-data.js"></script>
+<script src="teacher.js"></script>
+<script src="data.js"></script>
+<script src="assets/sprites.js"></script>
+<script src="assets/eye.js"></script>
+<script src="scenery.js"></script>
+<script src="photo.js"></script>
+<script src="brain.js"></script>
+<script src="road.js"></script>
+<script src="sound.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

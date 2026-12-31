@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>拋物線籃球</title>
+<meta name="description" content="轉動 a、b、c 三個係數，讓球沿著拋物線進籃框。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b1f2b'/%3E%3Cpath d='M4 27Q13-3 26 21' fill='none' stroke='%23eef3f0' stroke-width='2.5' stroke-dasharray='3 3'/%3E%3Ccircle cx='26' cy='22' r='4.5' fill='%23e8833a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="../../shared/pg.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="m-title">
+<canvas id="cv" role="img" aria-label="體育館：左邊是投籃機，右邊是籃框"></canvas>
+
+<header id="plate" class="paper">
+  <p id="lv"></p>
+  <h1 id="say"></h1>
+  <div id="time" hidden><label for="scrub">拖著時間走</label><input id="scrub" type="range" min="0" max="1000" value="0"></div>
+  <p id="sub"></p>
+  <div id="acts"></div>
+</header>
+
+<nav id="nav" aria-label="遊戲選單">
+  <button id="bSound" title="聲音開關" aria-label="聲音開關"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l6 5V4L8 9z"/><path class="w" d="M17 8.5q2.4 3.5 0 7M19.5 6q4 6 0 12"/><path class="x" d="M17 9l5 6m0-6l-5 6"/></svg></button>
+  <button id="bAgain" title="重新開始" aria-label="重新開始"><svg viewBox="0 0 24 24"><path class="l" d="M19 12a7 7 0 1 1-2.2-5.1M19 3v5h-5"/></svg></button>
+  <button id="bTeach">給老師</button>
+  <a id="bHome" href="../../index.html">回遊樂場</a>
+</nav>
+
+<section id="log" class="paper" aria-label="紀錄表">
+  <div class="bar"><b>紀錄表</b><span id="legend"></span><button id="bShadow" aria-pressed="false" hidden>看影子</button></div>
+  <div id="chart"></div>
+</section>
+
+<section id="panel" class="paper" aria-label="三個旋鈕">
+  <p id="eq" aria-live="polite"></p>
+  <div id="knobs"></div>
+  <button id="fire"><svg viewBox="0 0 120 66" aria-hidden="true"><path class="arc" d="M12 60A48 48 0 0 1 108 60"/><path d="M12 60h7M108 60h-7M60 12v7M26 26l5 5M94 26l-5 5"/><path id="ndl" d="M60 60L60 20"/><circle cx="60" cy="60" r="5"/></svg><span id="fireT"></span></button>
+</section>
+
+<section id="title">
+  <div class="slip"><h1></h1><i aria-hidden="true"></i></div>
+  <div class="go"><p id="intro"></p><button id="bStart"></button><button id="bFree"></button></div>
+</section>
+
+<section id="end" class="paper" hidden aria-labelledby="endT">
+  <h2 id="endT"></h2><p id="endP"></p>
+  <div id="endC"></div>
+  <p id="endF"></p><dl id="endS"></dl>
+  <div id="endB"></div>
+</section>
+<section id="turn" class="paper"><h2>把手機轉成直的</h2><p>球場要直著看才看得完整。</p></section>
+<p id="live" class="sr" aria-live="polite"></p>
+<noscript>請開啟 JavaScript 才能玩。</noscript>
+
+<script src="../../lib/matter.min.js"></script>
+<script src="../../shared/pg.js"></script><script src="../../shared/tech-data.js"></script>
+<script src="data.js"></script>
+<script src="teacher.js"></script>
+<script src="physics.js"></script>
+<script src="scene.js"></script>
+<script src="actors.js"></script>
+<script src="audio.js"></script>
+<script src="chart.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="shared/icon.svg"><title>AI 教學遊樂場</title>
+<meta name="description" content="六種能帶進課堂的遊戲。先玩一輪，再把自己的課做成遊戲。">
+<link rel="stylesheet" href="shared/hub-fonts.css"><link rel="stylesheet" href="shared/pg.css"><link rel="stylesheet" href="shared/hub.css">
+</head>
+<body>
+<header id="park">
+ <div class="intro"><h1>AI 教學遊樂場</h1><p>六種能帶進課堂的遊戲。先玩一輪，再把你的課做成遊戲。</p><nav><a href="#games">六款遊戲</a><a href="#make">做自己的</a><a href="tech/index.html">技術總表</a><a href="publish/index.html">發布成網址</a><a href="#remix">換成我的科目</a></nav></div>
+ <div id="ride" hidden></div>
+</header>
+<main>
+ <section id="games"><h2>先玩：六種做法</h2><div id="list"></div></section>
+ <section id="make"><h2>再做：把你的課變成遊戲</h2><p class="lead">兩個工坊都是四步：填準備單、複製指令給 Codex 或 Claude、貼回回覆、試玩修改。不用寫程式，完成後會得到一個網頁檔。</p><div id="shops"></div>
+  <a class="pub" href="publish/index.html"><b>發布成網址</b><span>把做好的 index.html 放上 GitHub Pages，學生用手機或電腦就能打開。</span><i>看步驟</i></a></section>
+ <section id="know"><h2>不會寫程式，也叫得出名字</h2><div class="kn"><p>跟 AI 說「做一個 3D 場景」，和說「用 Three.js 做 3D 場景，用 Raycaster 判斷學生看到什麼」，做出來差很多。技術查詢總表列出每一種技術做什麼、可以怎麼教、要注意什麼，說法可以直接複製。</p><div><a class="go" href="tech/index.html">打開技術查詢總表</a><a class="txt" href="tech/index.html#works">看六款遊戲各用了什麼</a></div></div><ul id="tcats"></ul></section>
+ <section id="remix"><h2>換成我的科目</h2><p class="lead">每款遊戲都能換成你的主題。下面這款數學遊戲，就是把這裡的一段指令貼給 AI，從《斷橋之後》改出第一版，再請它修過幾輪做成的。</p>
+ <div class="ba"><a href="games/airdrop/index.html"><img src="img/airdrop.jpg" alt="斷橋之後的遊戲畫面"><b>原本：斷橋之後</b><span>物理，把補給拋到對岸</span></a><i aria-hidden="true">→</i><a href="games/hoop/index.html"><img src="img/hoop.jpg" alt="拋物線籃球的遊戲畫面"><b>改成：拋物線籃球</b><span>數學，轉動 a、b、c 三個係數投籃</span></a></div>
+ <ol class="how"><li><b>複製一份</b>把整個「遊樂場網站」資料夾複製一份，改副本就好。</li><li><b>打開遊戲資料夾</b>用 Codex 或 Claude 的桌面版，打開副本裡 games 底下的那款遊戲。</li><li><b>貼上指令</b>在下面選科目和點子，複製指令貼上，它會先說打算怎麼改。</li></ol><div id="subs" role="tablist"></div><div id="ideas"></div></section>
+</main>
+<footer><p>林口康橋　AI 教育訓練</p><p><button id="reset">清除玩過的記錄</button>　<a href="來源與授權.html">素材來源與授權</a></p></footer>
+<script src="shared/pg.js"></script>
+<script src="games/noon/teacher.js"></script><script src="games/troy/teacher.js"></script><script src="games/dive/teacher.js"></script><script src="games/trainer/teacher.js"></script><script src="games/strait/teacher.js"></script><script src="games/airdrop/teacher.js"></script>
+<script src="shared/tech-data.js"></script><script src="shared/hub-data.js"></script><script src="shared/hub.js"></script>
+<script src="shared/park.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+/* 《黑水溝》：清代輿圖氣質。紙、墨、朱砂、漆木。 */
+/* 內嵌字型沒收的字，用電腦的標楷體補；標楷體字面小，放大一點才齊 */
+@font-face{font-family:KaiX;src:local("DFKai-SB"),local("標楷體"),local("BiauKai");size-adjust:112%}
+:root{--paper:#e6d6ac;--paper2:#f0e4c2;--ink:#1d1712;--red:#a8332a;--wood:#5a3820;--wood2:#7d5230;--sea:#5f8d86}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#3a2718;color:var(--ink);font:20px/1.6 Kai,KaiX,"DFKai-SB","BiauKai","Microsoft JhengHei",serif;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+button,a{font:inherit;color:inherit}
+[hidden]{display:none!important}
+#map,#fx,#tint,#veil{position:fixed;inset:0}
+#map{background:#7f9f92;touch-action:none;outline:0}
+#map .leaflet-control-container{display:none}
+#fx{width:100%;height:100%;pointer-events:none;z-index:500}
+#tint{width:100%;height:100%;z-index:510;pointer-events:none;mix-blend-mode:multiply}
+#veil{z-index:900;pointer-events:none;background:#0d1114;opacity:0;transition:opacity 1.2s}
+#veil.on{opacity:1}
+/* 瞭望長卷 */
+#scroll{position:fixed;z-index:600;top:10px;left:50%;transform:translateX(-50%);display:flex;align-items:center;filter:drop-shadow(0 6px 10px #0007);transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .5s}
+#scroll.off{transform:translate(-50%,-130%);opacity:0}
+#look{display:block;width:min(800px,calc(100vw - 500px));height:clamp(128px,21.5vh,230px);border-block:7px solid #7c2f27;background:#e6d6ac}
+#scroll .rod{width:14px;height:calc(clamp(128px,21.5vh,230px) + 30px);border-radius:5px;background:linear-gradient(90deg,#2c180c,#80522d 40%,#3a210f);box-shadow:inset 0 8px 0 #c39a4e,inset 0 -8px 0 #c39a4e}
+#when{position:fixed;z-index:600;left:16px;top:14px;font-size:22px;line-height:1.35;writing-mode:vertical-rl;background:var(--paper2);border:2px solid var(--ink);outline:1px solid var(--ink);outline-offset:3px;padding:12px 7px;letter-spacing:.08em;transition:opacity .4s;min-height:3em}
+#when b{color:var(--red);font-weight:400}
+#when:empty{opacity:0}
+/* 四個小入口 */
+#corner{position:fixed;z-index:950;right:14px;top:12px;display:flex;gap:8px}
+#corner>*{width:44px;height:44px;padding:9px;border:1.5px solid #2b1a0e;border-radius:3px;background:#efe2bdee;cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 5px #0005}
+#corner span{display:none}
+@media (min-width:1240px){#corner span{display:inline;font-size:20px;line-height:1;white-space:nowrap}#corner #bT,#corner #bHome{width:auto;display:flex;align-items:center;gap:7px;padding:0 12px 0 9px;color:#2b1a0e;text-decoration:none;font-family:inherit}#scroll{left:calc(50% - 114px)}}
+#corner>*:hover{background:#fff6da}
+#corner svg{width:24px;height:24px;display:block;fill:none;stroke:#2b1a0e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid #e2a33c;outline-offset:2px}
+/* 器物 */
+#compass{position:fixed;z-index:600;left:16px;bottom:16px;width:184px;height:184px;filter:drop-shadow(0 6px 8px #0008);transition:opacity .4s,transform .5s}
+#gear{position:fixed;z-index:600;right:16px;bottom:14px;display:flex;align-items:flex-end;gap:10px;transition:opacity .4s,transform .5s;filter:drop-shadow(0 5px 7px #0007)}
+#gear figure{margin:0;text-align:center}
+#gear svg{display:block;width:88px;height:150px;overflow:visible}
+#gear figcaption{font-size:18px;line-height:1.25;background:var(--paper2);border:1.5px solid var(--ink);padding:3px 4px;margin-top:4px}
+#gear figure.low figcaption{background:var(--red);color:#fff6df}
+#gear figure.hit svg{animation:hit .5s}
+@keyframes hit{25%{transform:translateY(-8px)}50%{transform:translateY(3px)}}
+.quiet #compass,.quiet #gear{opacity:0;transform:translateY(30px);pointer-events:none}
+/* 船上的話與動作 */
+#dock{position:fixed;z-index:610;left:50%;bottom:16px;transform:translateX(-50%);width:min(620px,calc(100vw - 32px));display:grid;justify-items:center;gap:12px;pointer-events:none}
+#dock>*{pointer-events:auto}
+#acts{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+#talk{background:var(--paper2);border:2px solid var(--ink);box-shadow:0 0 0 3px var(--paper2),0 0 0 4.5px var(--ink),0 8px 14px #0006;padding:10px 24px;font-size:23px;line-height:1.5;text-align:center;transition:opacity .25s,transform .25s;max-width:100%}
+#talk p{margin:0}
+#talk.off{opacity:0;transform:translateY(8px)}
+.tag{border:0;cursor:pointer;font-size:24px;line-height:1.2;color:#f6e9c8;padding:13px 28px 14px;background:linear-gradient(#6d4527,#4c2d17);border-radius:3px;box-shadow:inset 0 0 0 2px #2b180b,inset 0 0 0 3.5px #a5794a,0 5px 0 #28160a,0 9px 14px #0007;transition:transform .12s,box-shadow .12s,filter .2s;white-space:nowrap}
+.tag:hover{filter:brightness(1.18)}
+.tag:active{transform:translateY(4px);box-shadow:inset 0 0 0 2px #2b180b,inset 0 0 0 3.5px #a5794a,0 1px 0 #28160a}
+.tag.main{background:linear-gradient(#b93c30,#8c251c);box-shadow:inset 0 0 0 2px #4d120d,inset 0 0 0 3.5px #e0a56a,0 5px 0 #4d120d,0 9px 14px #0007}
+.tag.call{animation:call 1.1s infinite}
+.tag.on{background:linear-gradient(#efe0b6,#d6bf86);color:var(--red);box-shadow:inset 0 0 0 2px var(--red),inset 0 0 0 3.5px #fff1c9,0 5px 0 #6b4a22}
+@keyframes call{50%{filter:brightness(1.3)}}
+#big{position:fixed;z-index:620;pointer-events:none;left:0;top:0;opacity:0;transition:opacity .35s}
+#big.on{opacity:1}
+#big .slip{background:#f3e7c3;border:2px solid var(--ink);box-shadow:0 0 0 3px #f3e7c3,0 0 0 4.5px var(--ink),0 10px 18px #0007;padding:0 6px}
+#big canvas{display:block;margin:-6px 0;clip-path:inset(0 100% 0 0);transition:clip-path .55s ease-out}
+#big.on canvas{clip-path:inset(0)}
+/* 開場 */
+.sheet{position:fixed;inset:0;z-index:700;transition:opacity .7s}
+.sheet.out{opacity:0;pointer-events:none}
+#title{display:grid;grid-template-columns:1fr auto;align-items:center;background:linear-gradient(90deg,#e9dab000 36%,#e9dab0e6 50%,#e9dab0fa 60%)}
+#ttl{position:absolute;right:max(4vw,40px);top:5vh;height:90vh}
+#title .intro{position:absolute;right:calc(max(4vw,40px) + 32vh);bottom:8vh;width:min(330px,40vw);font-size:26px;line-height:1.7}
+#title p{margin:0 0 .5em}#title b{color:var(--red);font-weight:400}
+#title .tag{margin-top:22px;font-size:28px;padding:15px 40px 17px}
+/* 月令 */
+#months{display:grid;align-content:end;justify-items:center;padding:0 20px 26px;pointer-events:none}
+#months h2{font-weight:400;font-size:30px;margin:0;background:var(--paper2);border:2px solid var(--ink);padding:4px 26px;pointer-events:auto}
+#months .row{display:flex;gap:18px;align-items:flex-end;pointer-events:auto}
+#months .row button{width:236px;border:0;cursor:pointer;text-align:left;padding:14px 16px 13px;background:linear-gradient(#efe2bd,#dcc792);box-shadow:inset 0 0 0 2px var(--ink),inset 0 0 0 5px #efe2bd,inset 0 0 0 6px #1d171277,0 8px 16px #0007;transition:transform .25s,filter .2s;position:relative}
+#months .row button:hover,#months .row button:focus-visible,#months .row button.on{transform:translateY(-10px);filter:brightness(1.05)}
+#months .row button.on::before{content:"";position:absolute;inset:-5px;border:3px solid var(--red)}
+#months .m{font-size:40px;line-height:1.1;display:flex;justify-content:space-between;align-items:center}
+#months .m svg{width:52px;height:52px}
+#months .s{font-size:17px;color:#5a4a30}
+#months .q{font-size:20px;line-height:1.45;margin-top:5px;border-top:1.5px solid #1d171266;padding-top:6px;min-height:2.95em}
+#months .n{color:var(--red);font-size:18px;min-height:1.5em}
+#months .goRow{display:flex;align-items:center;justify-content:center;gap:22px;pointer-events:auto;margin-bottom:22px;min-height:70px}
+#months .goRow span:empty{display:none}
+/* 結局以後：看風和水怎麼推 */
+#why{position:fixed;z-index:600;left:50%;top:14px;transform:translateX(-50%);display:flex;align-items:center;gap:22px;padding:9px 14px;background:var(--paper2);border:2px solid var(--ink);box-shadow:0 0 0 3px var(--paper2),0 0 0 4.5px var(--ink),0 8px 14px #0006;animation:in .5s}
+#why div{display:flex;align-items:center;gap:8px}#wTog{border-left:1.5px solid #1d171266;padding-left:20px}#wTog span{white-space:nowrap}
+#why button{border:0;cursor:pointer;min-width:52px;min-height:46px;padding:4px 14px;font-size:24px;line-height:1.2;background:#dcc792;box-shadow:inset 0 0 0 1.5px var(--ink);white-space:nowrap}#why button:hover{filter:brightness(1.06)}
+#wMon button[aria-pressed=true]{background:var(--red);color:#f6e9c8}#wTog button{color:#f6e9c8}#wTog .w{background:#a8651a}#wTog .c{background:#17607a}#wTog button[aria-pressed=false]{background:#e6d6ac;color:#1d171299;text-decoration:line-through;text-decoration-thickness:2px}
+@media (min-width:1240px){#why{left:calc(50% - 114px)}}
+/* 鹿耳門 */
+#harbor{position:fixed;inset:0;z-index:560;background:#5f8d86}
+#hb{width:100%;height:100%;display:block;touch-action:none;outline:0}
+/* 結局 */
+#talk p,#end p,#end blockquote,.intro p{text-wrap:pretty}#talk p span{display:inline-block}
+#end{position:fixed;inset:0;z-index:800;background:#2b1a0e;display:grid;place-items:center;animation:in .9s}
+@keyframes in{from{opacity:0}}
+#end .paper{width:min(1500px,100vw - 48px);height:min(900px,100vh - 40px);display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);background:#e9dab0;border-inline:16px solid #5a3820;box-shadow:0 20px 50px #000a;position:relative}
+#end canvas.voy{width:100%;height:100%;display:block;min-height:0}
+#end .side{padding:24px 34px 20px;min-height:0;display:flex;flex-direction:column;gap:12px}
+#end .body{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px}
+#end h2{font-weight:400;font-size:clamp(36px,3vw,60px);line-height:1.15;margin:0}
+#end p{margin:0;font-size:21px;line-height:1.55}
+#end .lead{font-size:24px}
+#end blockquote{margin:0;padding:12px 18px;border-left:6px solid var(--red);background:#f4e9c8;font-size:23px;line-height:1.5}
+#end blockquote small{display:block;font-size:17px;color:#5a4a30}
+#end .more{border-top:1.5px solid #1d171255;padding-top:9px;display:grid;gap:6px}
+#end .more p{font-size:18.5px;line-height:1.5}
+#end .btns{display:flex;gap:14px;flex-wrap:wrap;padding-right:120px;min-height:88px;align-items:center}
+#end:not(:has(.stamp)) .btns{padding-right:0}
+#end .tag{font-size:22px;padding:12px 22px 13px}
+#end .stamp{position:absolute;right:28px;bottom:16px;width:98px;height:98px;transform:rotate(-7deg);animation:stamp .5s .9s both}
+@keyframes stamp{from{opacity:0;transform:rotate(-7deg) scale(2.3)}}
+#end .notes{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:18px}
+#end .notes b{color:var(--red);font-weight:400}
+#end.dark .paper{background:#cfc6ad}
+#title b{white-space:nowrap}
+@media (min-width:1700px){html,body{font-size:24px}#corner>*{width:58px;height:58px}#corner svg{width:32px;height:32px}#corner span{font-size:27px}#end .paper{width:1760px;height:min(1000px,100vh - 48px)}#end .side{padding:34px 46px 26px}#end .body{gap:20px}#end .stamp{width:128px;height:128px}#talk{font-size:29px;padding:13px 32px}#dock{width:820px}.tag{font-size:30px;padding:16px 36px 18px}#when{font-size:28px}#compass{width:240px;height:240px}#gear svg{width:112px;height:190px}#gear figcaption{font-size:23px}#title .intro{font-size:35px;width:560px}#title .tag{font-size:36px}#months .row button{width:310px}#months .m{font-size:52px}#months .q{font-size:26px}#months .s,#months .n{font-size:22px}#months h2{font-size:42px}#months .m svg{width:66px;height:66px}#why{font-size:26px;padding:13px 20px}#why button{font-size:31px;min-height:60px;padding:6px 20px}#end p{font-size:26px}#end .lead{font-size:30px}#end .more p{font-size:23px}#end blockquote{font-size:31px}#end blockquote small{font-size:21px}#end .tag{font-size:27px}#look{width:1080px}#end .notes{font-size:22px}}
+@media (max-width:760px){
+  #corner{right:6px;top:6px;gap:5px}#corner>*{width:42px;height:42px}
+  #when{writing-mode:horizontal-tb;left:6px;top:7px;font-size:17px;padding:6px 7px;min-height:0;outline:0}
+  #scroll{top:54px;left:0;width:100vw;transform:none}#scroll.off{transform:translateY(-160%)}#look{width:calc(100vw - 16px);height:112px;border-block-width:5px}#scroll .rod{width:8px;height:128px}
+  #compass{display:none}
+  #gear{left:6px;right:auto;bottom:auto;top:188px;gap:5px;transition:opacity .4s}#gear svg{width:38px;height:62px}#gear figcaption{font-size:16px;padding:1px 4px}.rev #gear{opacity:0}
+  #dock{bottom:12px;gap:9px}#talk{font-size:19px;padding:7px 14px}.tag{font-size:20px;padding:12px 18px 13px}
+  #title{background:linear-gradient(#0000 30%,#e9dab0e8 62%)}#ttl{height:46vh;right:14px;top:58px}#title .intro{right:auto;left:22px;bottom:26px;width:calc(100vw - 44px);font-size:22px;line-height:1.6}#title .tag{font-size:24px;margin-top:10px}
+  #months{padding:0 8px 10px}#months h2{font-size:19px;padding:7px 10px}#months .goRow .tag{font-size:19px;padding:10px 12px 11px}#months .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}#months .row button{width:auto;padding:11px 12px}#months .m{font-size:28px}#months .m svg{width:36px;height:36px}#months .s{font-size:15px}#months .q{font-size:17px;min-height:2.9em}#months .n{font-size:15px}#months .row button.on,#months .row button:hover{transform:none}#months .goRow{gap:8px;flex-wrap:nowrap;margin-bottom:12px;min-height:52px}
+  #why{left:8px;right:8px;top:56px;transform:none;flex-direction:column;gap:7px;padding:8px}#why #wMon{width:100%;gap:6px}#wMon button{flex:1;padding:4px 2px}#why button{font-size:21px;min-height:44px}#wTog{border:0;padding:0}
+  #end{overflow:auto;place-items:start center}#end .paper{width:100vw;height:auto;min-height:100%;grid-template-columns:1fr;border-inline-width:0}#end canvas.voy{height:46vh}#end .side{padding:18px 18px 26px}#end .body{overflow:visible}#end h2{font-size:36px}#end p{font-size:19px}#end .lead{font-size:20px}#end blockquote{font-size:21px;padding:10px 13px}#end .more p{font-size:17.5px}#end .stamp{bottom:14px;right:14px;width:84px;height:84px}
+}
+@media (max-height:640px) and (min-width:761px){#compass{width:140px;height:140px}#gear svg{width:62px;height:106px}#talk{font-size:19px}#months .q{min-height:0}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}.tag.call{animation:none}}
+
+#months .m svg{min-width:34px}

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../shared/icon.svg"><title>發布成網址｜AI 教學遊樂場</title>
+<link rel="stylesheet" href="../shared/hub-fonts.css"><link rel="stylesheet" href="publish.css">
+</head>
+<body>
+<header><a href="../index.html">AI 教學遊樂場</a><h1>發布成網址</h1><p>把做好的 <b>index.html</b> 放上 GitHub Pages，學生用手機或電腦就能打開。GitHub 的畫面是英文，請不要開瀏覽器翻譯，按鈕名稱才會和這裡一樣。</p></header>
+<main>
+ <form id="me" onsubmit="return false">
+  <div><label for="u">你的 GitHub 使用者名稱</label><input id="u" autocomplete="off" spellcheck="false" placeholder="例如 teacher-lin"><small>登入 GitHub，按右上角頭像，最上面那一行就是。</small></div>
+  <div><label for="n">網站名稱（英文）</label><input id="n" autocomplete="off" spellcheck="false" placeholder="teacher-lin-game"><small>只能用英文、數字和短橫線。放自己的名稱，才不會和別人重複。</small></div>
+  <fieldset><legend>放在哪裡</legend><label><input type="radio" name="o" value="org" checked> 學校的 KCISLK-ALL</label><label><input type="radio" name="o" value="me"> 自己的帳號（還沒加入學校組織時用）</label></fieldset>
+  <p class="url"><span>完成後的網址</span><output id="url">先填上面的使用者名稱</output></p>
+ </form>
+
+ <section class="ck"><h2>先檢查這三件事</h2>
+  <label><input type="checkbox"> 檔名是 <b>index.html</b>，全部小寫。看到 index(1).html 就改回來。</label>
+  <label><input type="checkbox"> 在自己的電腦按兩下打開，從頭玩到結局都正常。</label>
+  <label><input type="checkbox"> 裡面沒有學生姓名、照片、成績、密碼，也沒有不能公開的校內資料。</label></section>
+
+ <ol id="steps">
+  <li><div class="t"><h2>建立放網站的地方</h2><p>按下面的按鈕，名稱和公開設定會自動填好。</p><ul><li><b>Owner</b> 是 <span data-owner>KCISLK-ALL</span></li><li><b>Repository name</b> 是 <span data-name>你的使用者名稱-game</span></li><li><b>Choose visibility</b> 選 <b>Public</b></li><li><b>Add README</b> 打開成 On</li></ul><p>確認後按最下面綠色的 <b>Create repository</b>。</p><a class="go" data-l="new" target="_blank" rel="noopener">建立 Repository</a></div><figure><img src="img/new.jpg" alt="建立 Repository 的畫面，標出 Owner、名稱、Public 與 Create repository"><figcaption>圖中的帳號和名稱是示範，請以你的畫面為準。</figcaption></figure></li>
+  <li><div class="t"><h2>上傳 index.html</h2><p>按按鈕直接到上傳頁。也可以在 Repository 頁面按 <b>Add file</b>，再按 <b>Upload files</b>。</p><p>把 <b>index.html</b> 拖進虛線框，等檔名出現，再按綠色的 <b>Commit changes</b>。</p><a class="go" data-l="up" target="_blank" rel="noopener">上傳檔案</a><p class="n">拖檔案本身就好，不要拖外面的資料夾或 ZIP。</p></div><figure><img src="img/upload.jpg" alt="上傳檔案的畫面，標出 choose your files 與 Commit changes"></figure></li>
+  <li><div class="t"><h2>打開網頁發布</h2><p>在 <b>Settings</b> 的 <b>Pages</b>，把 <b>Branch</b> 從 None 改成 <b>main</b>，旁邊保持 <b>/ (root)</b>，按 <b>Save</b>。</p><a class="go" data-l="pages" target="_blank" rel="noopener">打開 Pages 設定</a></div><figure><img src="img/pages.jpg" alt="Pages 設定畫面，標出 main、root 與 Save"></figure></li>
+  <li><div class="t"><h2>等綠色勾勾</h2><p>到 <b>Actions</b>，等「pages build and deployment」變成綠色勾勾，網站就上線了。</p><a class="go" data-l="act" target="_blank" rel="noopener">看發布進度</a><p class="n">等的時候，可以回遊樂場玩一款還沒玩過的遊戲。</p></div><figure><img src="img/live.jpg" alt="發布完成的畫面，標出 Visit site"><figcaption>回到 Pages 設定，會看到網址和 Visit site。</figcaption></figure></li>
+  <li><div class="t"><h2>打開來玩，再分享</h2><p>先用手機掃 QR 打開，從頭玩一次。沒問題再把網址貼給同事或學生。</p><div class="row"><a class="go" data-l="site" target="_blank" rel="noopener">打開我的網站</a><button class="txt" id="cp" type="button">複製網址</button><button class="txt" id="dl" type="button">下載 QR 圖</button></div></div><figure class="qr"><canvas id="qr" width="520" height="520" hidden></canvas><p id="noqr">填好使用者名稱，QR 會出現在這裡。</p></figure></li>
+ </ol>
+
+ <section class="fix"><h2>遇到狀況</h2>
+  <details><summary>打開網址是 404</summary><p>先看 Actions 有沒有綠色勾勾，還在轉就再等等。有勾還是 404，回到 Code 頁確認檔案清單第一層看得到 index.html，大小寫也要一樣，再按 Ctrl＋F5 重新整理。</p></details>
+  <details><summary>Owner 沒有 KCISLK-ALL 可以選</summary><p>表示還沒加入學校組織。打開 <a href="https://github.com/KCISLK-ALL" target="_blank" rel="noopener">KCISLK-ALL 首頁</a>，看到 View invitation 就按下去接受邀請。還沒收到邀請，照課前通知裡的邀請入口寄一次，或請講師幫忙。來不及的話，上面改選「自己的帳號」先完成，之後再搬過去。</p></details>
+  <details><summary>Pages 頁面找不到 Branch 可以選</summary><p>Repository 還是空的，就沒有 main 可以選。先完成第 2 步的上傳，再重新整理 Pages 頁面。</p></details>
+  <details><summary>打開的是舊版</summary><p>回到 Actions 看最新一筆是不是綠勾，再按 Ctrl＋F5。手機要把分頁關掉重新打開。</p></details>
+  <details><summary>想改內容再更新</summary><p>在工坊按「打開舊檔」，選 index.html，改好再存一次。接著重做第 2 步，上傳同名的檔案，網址不會變。</p></details>
+  <details><summary>想把網站收起來</summary><p>到 Pages 設定，按 Visit site 旁邊的 Unpublish site。Repository 是 Public，裡面的檔案別人仍看得到；要一起收掉，到 Settings 最下面把它改成 Private 或刪除。</p></details>
+  <details><summary>兩款遊戲都想發布</summary><p>再做一次同樣的步驟，網站名稱換一個就好，例如 <span data-u>teacher-lin</span>-story。</p></details></section>
+</main>
+<footer><a href="../index.html">回遊樂場</a></footer>
+<script src="../lib/qrcode.js"></script><script src="../shared/pg.js"></script><script src="publish.js"></script>
+</body>
+</html>

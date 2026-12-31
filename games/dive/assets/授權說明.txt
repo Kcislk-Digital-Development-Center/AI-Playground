@@ -1,0 +1,5 @@
+mediapipe-vision.js、mediapipe-loader.js、mediapipe-wasm.js：@mediapipe/tasks-vision 1.5.0，Google，Apache License 2.0（MediaPipe-LICENSE.txt；第三方聲明在 MediaPipe-NOTICE.txt）。
+hand-model.js：MediaPipe Gesture Recognizer 模型 gesture_recognizer.task，Google，Apache License 2.0。
+
+修改聲明：原套件會定期把使用統計（不含影像）送到 Google 的伺服器。這份副本把送出統計的函式改成不做任何事，並移除該網址。
+遊戲頁面另外用 Content-Security-Policy 禁止任何對外連線。鏡頭影像只在這台電腦的瀏覽器裡辨識。

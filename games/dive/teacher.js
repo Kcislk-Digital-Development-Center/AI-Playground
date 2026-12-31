@@ -1,0 +1,35 @@
+/* 「給老師」面板與入口網站共用的教學卡 */
+(window.PG_CARDS = window.PG_CARDS || {})['dive'] = {
+  title: '潛伴',
+  tagline: '在水下比「讚」，潛伴就帶你往上升。海龜還在下面。',
+  tool: 'MediaPipe（手勢辨識）加 Three.js',
+  toolSays: 'MediaPipe 從鏡頭畫面找出一隻手的 21 個關節，影像不離開這台電腦。Three.js 再用這 21 個點，畫成水裡那隻戴手套的手。沒有鏡頭也能用按鈕玩完。',
+  subjects: ['國文', '英文', '公民', '健康與體育', '資訊科技'],
+  grade: '國小高年級到高中',
+  concept: '符號沒有天生的意思。同一根拇指，在岸上是「讚」，在水下是「我們上升」，差別在當下的情境，還有雙方事先說好了什麼。說出去的話要等對方回應，才知道他讀到的是不是你想說的。',
+  see: '再比一次',
+  mechanic: '沒有題目，也沒有提示哪個手勢才對。學生比了什麼，潛伴就照水下的約定讀、照著做，後果當場發生。耳朵在痛卻順手回 OK，他就帶你往更深的地方去；看到海龜太開心比了讚，兩個人就越升越高。潛伴每次行動前會先把手勢比回來，那就是「我讀到這個，對嗎」。結尾的潛水日誌把每一句「你想說的」和「他讀到的」並排。日誌下面的「再比一次」讓手勢不變，一次只換一個條件：換地方、換他上一句、換約定，先猜，再看對方怎麼做，最後才說明原因。',
+  ask: [
+    '翻開潛水日誌，找一個兩邊對不上的手勢。你那時候想說什麼？他為什麼會讀成另一個意思？（全部對上的人，挑一句你差點比錯的。）',
+    '潛伴把你的手勢比回來一次，才開始行動。這個動作替你們擋掉了什麼？如果他不比回來，哪一段會最糟？',
+    '你們自己訂的海龜手勢，別的潛水員看得懂嗎？那它為什麼在你們之間有用？',
+  ],
+  check: '給一則新的訊息：同學只回了一個字「喔」。請學生寫出兩種前情，讓這個「喔」變成兩個不同的意思，再加一句話，讓對方有機會說「不是，我是說……」。說得出「前情不同，意思就不同」，而且加的那句真的在跟對方確認，就是懂了。',
+  remix: [
+    { name: '換成英文課', prompt: '請把這款遊戲改成英文版，給國中生練讀短句。\n只改 data.js，畫面上和故事裡的字全部在這個檔案裡。把所有中文換成簡單英文：place、names、ui、signs 的 shape 和 short、blankShape、brief、slate、slatePlan、read、hisWords、events、log、compare、again、end。ui.lang 改成 en。\n長度：對話和旁白每句不超過 12 個單字；按鈕和電腦錶上的字（ui.depth、ui.air、ui.stop）不超過 9 個字母；compare 每格不超過 4 個單字；again 的 name、read 不超過 6 個單字，text 不超過 20 個單字，why 不超過 45 個單字。\n不要動：欄位名稱、signs 的 key、lessons 和 slate 每一組的第一個字（ok、down…）、blanks、compare 的 sign、again 的 id、place、sign、act、miss: true、大括號 {n} {x} {place} {d} {air}、所有數字。\nshape 是給看不到畫面的人聽的，只能寫手的長相，不能寫出意思。旁白也一樣，只寫看到、聽到的，不要說破該比哪個手勢。\nteacher.js 是給老師看的，不用翻。\n改完用瀏覽器打開 index.html，選第二個按鈕（不用鏡頭）從頭玩到潛水日誌。確認畫面上沒有剩下中文、字沒有超出手寫板和電腦錶、主控台沒有錯誤，再把標題、船上、水下、日誌的截圖給我看。' },
+    { name: '換成學生自己找的「兩個意思」', prompt: '我的學生找了幾個「同一個手勢，兩種場合、兩種意思」的例子，要放進結尾的對照。\n只改 data.js 的 compare。每一筆有三格：sign 是手勢圖，只能用 signs 裡已經有的 key；land 是第一種場合的意思；water 是第二種場合的意思。每格不超過 10 個字，最多六筆。\n不要動其他欄位，也不要動劇情。\n學生的例子如下：（貼在這裡，附上資料來源）\n查不到來源的例子請標出來問我，不要自己補。改完打開 index.html 玩到結尾，確認六組對照在電腦和手機寬度都看得清楚，再截圖給我。' },
+    { name: '換一趟潛水的台詞（國文課）', prompt: '請用我學生寫的旁白，替換遊戲裡的旁白。\n只改 data.js 的 events。每一段的 see、feel、worse、rescue、joy、rising、far、clank、hint 這類欄位是旁白，每句不超過 22 個字。\n不要動 said、heard、miss 和數字，那是遊戲用來判斷「有沒有讀對」的紀錄。旁白只能寫看到、聽到、感覺到的，不能直接說出該比哪個手勢。\n如果學生寫的句子把答案說破了，請列出來，建議一個只寫現象的版本讓我選。\n改完用「用按鈕玩」玩兩次：一次照著約定比，一次故意在海龜那裡比拇指朝上。確認兩條路的旁白都通順，沒有缺字。' },
+  ],
+  facts: [
+    { claim: '停（豎起手掌）、下潛（拇指朝下）、上升（拇指朝上）、OK（拇指食指圈起，問的人和答的人都用它）、有狀況（手掌放平左右晃）、空氣不多（握拳靠向胸前）、耳朵不通（指耳朵），都是休閒潛水的通用手勢。', source: '世界休閒潛水訓練協會 WRSTC，Common Hand Signals for Recreational Scuba Diving（2005）', url: 'https://wrstc.com/downloads/12%20-%20Common%20Hand%20Signals.pdf' },
+    { claim: '問「OK？」的時候，沒事要比一樣的回去；有事就改比別的手勢。', source: '同上，WRSTC', url: 'https://wrstc.com/?p=583' },
+    { claim: '在水面上，手臂舉過頭、圍成大圈是「我沒事」；大幅揮手是求救。', source: '同上，WRSTC', url: 'https://wrstc.com/downloads/12%20-%20Common%20Hand%20Signals.pdf' },
+    { claim: '不同地區的潛水手勢會有差異，有些還是當地才用的，所以每次下水前潛伴要先對過一遍。', source: 'DAN 潛水員警示網，What’s That You Say?', url: 'https://dan.org/alert-diver/article/whats-that-you-say/' },
+    { claim: '下潛時耳朵不舒服，要停下來、往上一點再試，不能硬撐或用力擠。', source: 'DAN，Ear Equalization Guidelines', url: 'https://dan.org/safety-prevention/diver-safety/divers-blog/ear-equalization-guidelines-for-scuba-divers/' },
+    { claim: '越深，每一口氣用掉的空氣越多，隨絕對壓力等比例增加。', source: 'DAN Alert Diver，Estimating Your Air Consumption', url: 'https://dan.org/alert-diver/article/estimating-your-air-consumption/' },
+    { claim: '安全停留的常見做法是在大約 5 公尺停 3 到 5 分鐘。', source: 'Dive Training Magazine，A Safe Habit', url: 'https://dtmag.com/thelibrary/a-safe-habit-safety-stops-as-standard-procedure/' },
+    { claim: '小琉球的海龜以綠蠵龜為主。看到海龜要保持 5 公尺以上，不追、不摸。', source: '台灣英文新聞', url: 'https://www.taiwannews.com.tw/zh/news/3793845' },
+    { claim: '臺灣手語是國家語言之一，有自己的文法，和潛水手勢這種操作用的約定不同。', source: '文化部，國家語言發展法', url: 'https://www.moc.gov.tw/EN/cp.aspx?n=412' },
+  ],
+  simplified: '潛點、潛伴阿浪、船長和這趟潛水都是虛構的，地形不是照小琉球真實海底畫的。「殘壓 70 要說」是他們下水前自己約定的數字，不是統一標準。5 公尺停留在遊戲裡縮短了。耳壓、海流和空氣用量只做到感覺得出來，不能拿來計算。遊戲裡海龜會自己游近，現實中不要靠過去。「再比一次」裡，阿浪和船長的反應是照遊戲的約定安排的，真人不一定這樣反應。這不是潛水教學，實際潛水要受訓。',
+};
