@@ -1,0 +1,15 @@
+/* 《走進一顆細胞》的外觀：深紫紅的身體裡面、米白的紙、糖和鹽的亮橘 */
+:root{--pap:#f6ecdd;--pap2:#e2d3c8;--ink:#2c1724;--acc:#d2562f;--accT:#fff6ea;--hi:#ffc53a;--line:#2c1724;--veil:30,12,28;--r:14px;--h3:#a8382a;--card:#f6ecdd;--trim:linear-gradient(90deg,#d2562f 0 33%,#ffc53a 33% 66%,#2f9a98 66%)}
+#title h1{font-size:clamp(46px,6vw,112px);text-shadow:0 6px 30px #000b}
+/* 比例尺 */
+#sc{position:fixed;z-index:36;right:22px;bottom:calc(20px + var(--safe));display:grid;justify-items:end;color:#fff;text-shadow:0 2px 6px #000c;pointer-events:none;line-height:1.3}#sc i{width:90px;height:11px;border:3px solid #fff;border-top:0;filter:drop-shadow(0 2px 3px #000a);margin-bottom:5px}#sc b{font:400 23px/1.25 var(--t)}#sc small{font-size:16.5px}
+/* 面積圖 */
+#area{position:fixed;z-index:42;right:20px;top:86px;width:min(440px,33vw);border-radius:var(--r);overflow:hidden;box-shadow:0 0 0 2.5px var(--line),0 14px 34px #000a;line-height:0}#area canvas{width:100%}
+/* 長條看板 */
+#panel.bd{width:min(350px,29vw)}#panel .t{font-size:19px;line-height:1.35;margin-bottom:8px}.bd .q{display:grid;grid-template-columns:5em 1fr 5.2em;gap:9px;align-items:center;font-size:18.5px;line-height:1.3}.bd .q+.q{margin-top:8px}.bd i{height:17px;border-radius:9px;background:#d9cabf;position:relative;overflow:hidden}.bd u{position:absolute;left:0;top:0;bottom:0;background:#2f8fb0;width:0;transition:width .15s linear}.bd .ok u{background:#3f9a63}.bd .bad u{background:#d2562f}.bd b{font-size:18px;font-weight:400;text-align:right;white-space:nowrap}
+/* 調配 */
+.mixb{display:grid;gap:8px}#tray .seen{opacity:.72}.fr{width:100%;border-radius:8px;display:block;margin:8px 0}
+body:has(#tray .hint) #sc{visibility:hidden}
+@media (max-width:760px){#sc{right:auto;left:12px;justify-items:start;bottom:calc(112px + var(--safe))}#sc b{font-size:18px}#sc small{font-size:14px}#sc i{height:9px}
+#area{width:min(216px,54vw);right:8px;top:auto;bottom:calc(178px + var(--safe))}
+#panel.bd{width:min(236px,61vw);right:8px;padding:12px 10px 10px}#panel .t{font-size:16px}.bd .q{font-size:15.5px;grid-template-columns:5.1em 1fr 4.5em;gap:6px;white-space:nowrap}.bd b{font-size:15px}.bd i{height:13px}}

@@ -6,7 +6,7 @@
 <!-- 禁止任何對外連線：鏡頭影像只在這台電腦的瀏覽器裡辨識 -->
 <meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data:">
 <title>潛伴｜AI 教學遊樂場</title>
-<meta name="description" content="水下不能說話，只剩手。讀懂潛伴的手勢，也讓他讀懂你。">
+<meta name="description" content="潛到小琉球海底，找一隻被螺旋槳割傷的海龜。水裡講不了話，只能用手跟潛伴溝通。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b5e78'/%3E%3Cpath d='M0 15q8-5 16 0t16 0v17H0z' fill='%2333c4cf'/%3E%3Cpath d='M12 27V14l3-9q4 0 3 5l-1 4h7v13z' fill='%23ffd23f'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css">
@@ -17,18 +17,22 @@
 <div id="ache" aria-hidden="true"></div><div id="foam" aria-hidden="true"></div>
 
 <main id="title">
-  <div class="air"><h1 data-t="title"></h1><p data-t="sub"></p></div>
+  <div class="air"><h1 data-t="title"></h1><p class="story" data-t="story"></p><p class="sub" data-t="sub"></p></div>
   <div class="tag tag-up" aria-hidden="true" data-t="tagUp"></div><div class="tag tag-dn" aria-hidden="true" data-t="tagDown"></div>
   <div class="wet">
     <div class="choose"><button id="go-cam" class="plate"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 12h8l3-4h8l3 4h8v20H5z"/><circle cx="20" cy="21" r="6.5"/></svg><span><b data-t="cam"></b><small data-t="camSub"></small></span></button>
     <button id="go-btn" class="plate"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 7h12v12H6zM22 7h12v12H22zM6 23h12v12H6z"/><path d="M23 24l11 5-5 2-2 5z"/></svg><span><b data-t="btn"></b><small data-t="btnSub"></small></span></button></div>
     <p class="priv" data-t="priv"></p>
     <p id="cam-msg" role="status"></p>
+    <div class="parts"><span data-t="part"></span><div id="parts"></div></div>
   </div>
 </main>
 
+<div id="marks"></div><div id="zoom" aria-hidden="true"><i></i><span data-t="zoom"></span></div><div id="stick" aria-hidden="true"><i></i></div>
+<section id="guide" data-l="guide" hidden aria-live="polite"><small data-t="now"></small><p id="g-do"></p><canvas id="g-pic" aria-hidden="true"></canvas><button id="g-more" type="button" aria-expanded="false" aria-controls="g-why" data-t="why"></button><p id="g-why"></p></section>
 <div id="hud" aria-hidden="true"></div>
-<section id="slate" data-l="slate"><i class="cord"></i><p id="line" role="status" aria-live="polite"></p><div id="cards" role="group" data-l="cards"></div></section>
+<section id="slate" data-l="slate"><i class="cord"></i><p id="line" role="status" aria-live="polite"></p><div id="cards" role="group" data-l="cards"></div><div id="acts" role="group" data-l="actsName"></div></section>
+<section id="part" hidden role="dialog"><p></p><div></div></section>
 <section id="why" hidden aria-live="polite"><i class="cord"></i><p id="w-line"></p><div id="w-rows"></div><div id="w-nav"></div></section>
 <svg id="ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="t" cx="60" cy="60" r="52"/><circle class="p" cx="60" cy="60" r="52"/></svg>
 <p id="hint" role="status"></p>
@@ -52,13 +56,6 @@
 <script src="../../shared/pg.js"></script><script src="../../shared/tech-data.js"></script>
 <script src="teacher.js"></script>
 <script src="data.js"></script>
-<script src="water.js"></script>
-<script src="hand.js"></script>
-<script src="sea.js"></script>
-<script src="actors.js"></script>
-<script src="sound.js"></script>
-<script src="gesture.js"></script>
-<script src="camera.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

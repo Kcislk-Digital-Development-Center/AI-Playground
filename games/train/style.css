@@ -1,0 +1,23 @@
+/* 《Ten Minutes to the Train》的外觀：老火車站的搪瓷招牌。米白、深藍、車身的紅線 */
+:root{--pap:#fbf6e8;--pap2:#e6dcc4;--ink:#1a2436;--acc:#1f2f4a;--accT:#fbf3dc;--hi:#f2c044;--line:#1f2f4a;--veil:18,28,44;--r:5px;--h3:#a3242a;--card:#fbf6e8;--trim:linear-gradient(180deg,#1f2f4a 0 62%,#f1e8d2 62% 74%,#b3262b 74%)}
+#title h1{font-size:clamp(42px,4.1vw,92px);letter-spacing:-.005em;line-height:1.06;text-shadow:0 4px 26px #0b1422cc}
+/* 倒數 */
+#clk{font-style:normal;background:#fbf6e8;color:#1a2436;border-radius:4px;padding:1px 10px 2px;margin-left:10px;font-size:.92em;white-space:nowrap;text-shadow:none;border-bottom:3px solid #b3262b}#clk.hot{background:#b3262b;color:#fff;border-color:#f2c044}
+#late{position:fixed;z-index:70;left:53%;top:70px;transform:translateX(-50%);background:#a3242a;color:#fff6df;font:400 32px/1.3 var(--t);padding:11px 28px 14px;border-radius:7px;text-align:center;white-space:nowrap;box-shadow:0 12px 30px #0006;animation:lt 2.2s ease both;pointer-events:none}#late small{font-size:19px;color:#ffe6b5}@keyframes lt{0%{opacity:0;transform:translate(-50%,16px)}10%,82%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-12px)}}
+/* 英文選項：一行一句 */
+#tray .col{display:flex;flex-direction:column;gap:10px;width:min(620px,calc(100vw - 24px))}#tray .en{text-align:left;padding:9px 20px 11px;width:100%;white-space:normal}#tray .en b{font-weight:400;font-size:1.06em;display:block;line-height:1.35}#tray .en small{display:block;font-size:.74em;line-height:1.4;opacity:.78}#tray .en small[hidden]{display:none}
+#tray:has(.col){flex-wrap:wrap;justify-content:center;max-width:min(680px,100vw)}#tray:has(.col) .hint{flex-basis:100%;text-align:center}
+#tray .lnk{background:#fbf6e8;color:var(--ink);border-radius:5px;padding:5px 14px 7px;font-size:18px;box-shadow:0 0 0 2px #1f2f4a66;text-decoration:none}
+@media (min-width:761px){#tray .col.two{display:grid;grid-template-columns:1fr 1fr;width:min(860px,calc(100vw - 40px))}#tray:has(.two){max-width:900px}}
+/* 排句子 */
+.sent{background:var(--pap);color:var(--ink);border-radius:var(--r);box-shadow:0 0 0 2px var(--line),0 10px 24px #0006;padding:11px 18px 13px;font-size:25px;line-height:1.5;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:center;margin:0}.sent i{display:inline-block;width:3.1em;height:1.35em;border-bottom:3px dashed #1f2f4a88}.sent b{font-weight:400;background:#f7dd92;border-radius:4px;padding:0 10px 2px}.words{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}#tray .word{font-size:23px;padding:7px 20px 10px;background:#fbf6e8;color:#1a2436;box-shadow:0 0 0 2px #1f2f4a,0 4px 0 #1f2f4a;border-radius:5px;text-shadow:none}#tray .word:disabled{opacity:.38}
+/* 拉時間的滑桿 */
+#tray .sl{min-width:min(560px,62vw)}#tray .sl input{flex:1}#tray .sl b{min-width:3em;text-align:right}
+/* 對話框上的「中文」 */
+#say.en #text{font-size:26px}#zh{position:absolute;right:44px;top:11px;background:var(--hi);color:#1a2436;border-radius:4px;font-size:17px;padding:2px 11px 4px}#zht{font-size:20px;line-height:1.45;color:#4b566a;margin-top:2px}
+#mine{position:fixed;z-index:56;left:50%;bottom:calc(46px + var(--safe));transform:translateX(-50%);background:#1f2f4a;color:#fff;border-radius:16px 16px 16px 3px;padding:12px 26px 16px;max-width:min(720px,calc(100vw - 28px));box-shadow:0 14px 30px #0007;animation:mn .25s ease-out}#mine small{display:block;font-size:16px;color:var(--hi)}#mine b{font-weight:400;font-size:27px;line-height:1.35;display:block}#mine i{font-style:normal;font-size:18px;opacity:.85}@keyframes mn{from{opacity:0;transform:translate(-50%,12px)}}
+/* 莉莉的畫 */
+#panel.pic{width:auto;padding:9px 11px 11px;background:#b3262b;text-align:center}#panel.pic p{font-size:18px;color:#fff6df;margin:0 0 5px}#panel.pic img{display:block;height:min(250px,31vh);border-radius:2px}
+#end .sum small{font-size:17px}
+@media (max-width:760px){#tray .en{padding:8px 15px 10px}#tray .en b{font-size:1em}#tray .col{gap:8px}#say.en #text{font-size:21px}#zh{top:8px;right:12px;font-size:16px}#zht{font-size:17px}#mine b{font-size:21px}#late{font-size:26px;left:50%;top:57%}#clk{margin-left:6px;padding:0 7px 1px}#step i{display:none}#tray .lnk{font-size:16px;padding:4px 12px 6px}.sent{font-size:20px;padding:8px 12px 10px}#tray .word{font-size:19px;padding:6px 15px 8px}#tray .sl{min-width:0;width:calc(100vw - 30px)}#panel.pic{left:10px;right:auto;top:auto;bottom:calc(20px + var(--safe));padding:6px 7px 7px}#panel.pic img{height:150px}#panel.pic p{font-size:14px;margin-bottom:3px}}
+@media (max-height:700px) and (min-width:761px){#tray .en{padding:6px 16px 8px}#tray .col{gap:7px}#mine b{font-size:23px}}

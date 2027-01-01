@@ -9,7 +9,7 @@
 <body>
 <header><a class="home" href="../index.html">AI 教學遊樂場</a><h1>技術查詢總表</h1>
 <p>不用學會寫，只要叫得出名字，AI 就知道該用什麼。每一項都有可以直接複製的說法。</p>
-<nav><a href="#find">查技術</a><a href="#works">六款遊戲各用了什麼</a><a href="#demos">演示怎麼算出來的</a><a href="#mix">組成一段指令</a></nav></header>
+<nav><a href="#find">查技術</a><a href="#works">每款遊戲用了什麼</a><a href="#mix">組成一段指令</a></nav></header>
 <main>
 <section id="find">
  <aside><label class="q"><span>搜尋</span><input id="q" type="search" placeholder="例：影子、朗讀、地圖"></label>
@@ -19,8 +19,7 @@
   <label class="ck"><input type="checkbox" id="dbl"> 只看雙擊就能玩的</label></aside>
  <div class="list"><p id="count" role="status"></p><table><thead><tr><th class="c1"><span class="vh">選取</span></th><th>名稱</th><th>做什麼</th><th>可以怎麼教</th><th>在哪裡看得到</th><th>學生怎麼打開</th></tr></thead><tbody id="rows"></tbody></table></div>
 </section>
-<section id="works"><h2>六款遊戲各用了什麼</h2><p class="lead">先玩，再看它是用什麼做的。想做同一類的遊戲，複製「從零製作」的指令，把「我的課」那幾行換掉，貼給 Codex 或 Claude 的桌面版，它才能在你的電腦裡建立檔案。</p><div id="wk"></div></section>
-<section id="demos"><h2>演示怎麼算出來的</h2><p class="lead">3D 場景工坊的九個範例，答對後都會播一段可以切換條件的演示。這裡是每一段用的技術。</p><div id="dm"></div></section>
+<section id="works"><h2>每款遊戲用了什麼</h2><p class="lead">先玩，再看它是用什麼做的。想做同一類的遊戲，複製「從零製作」的指令，把「我的課」那幾行換掉，貼給 Codex 或 Claude 的桌面版，它才能在你的電腦裡建立檔案。</p><div id="wk"></div></section>
 <section id="mix"><h2>組成一段指令</h2><p class="lead">在總表勾選技術，填好你的課，再複製整段貼給 Codex 或 Claude 的桌面版。</p>
  <div class="mx"><form onsubmit="return false"><div id="pick"></div>
   <label><span>科目與年級</span><input id="f-subject" placeholder="例：自然，國中八年級"></label>
@@ -31,6 +30,6 @@
 </main>
 <div id="bar" hidden><p id="chosen"></p><button class="txt" id="clr">清除</button><a class="go" href="#mix">組成指令</a></div>
 <footer><p>版本與授權查證於 2026 年 12 月 31 日，之後可能更新。正式使用前，請點官網再看一次。</p><p><a href="../來源與授權.html">素材來源與授權</a></p></footer>
-<script src="../shared/pg.js"></script><script src="../shared/tech-data.js"></script><script src="../make/scene/samples.js"></script><script src="tech.js"></script>
+<script src="../shared/pg.js"></script><script src="../shared/tech-data.js"></script><script src="tech.js"></script>
 </body>
 </html>

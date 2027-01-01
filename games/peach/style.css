@@ -1,0 +1,22 @@
+/* 《忽逢桃花林》的外觀：宣紙、墨色、桃花粉和印泥的紅 */
+:root{--pap:#f7efdf;--pap2:#e6d8c0;--ink:#2a2320;--acc:#b8402f;--accT:#fff6e8;--hi:#f6c3cd;--line:#2a2320;--veil:52,34,32;--r:5px;--h3:#a5372a;--card:#f7efdf;--trim:linear-gradient(90deg,#b8402f 0 30%,#f0a3b4 30% 74%,#6f8f5a 74%)}
+#title h1{font-size:clamp(50px,6.6vw,120px);letter-spacing:.04em;text-shadow:0 5px 26px #2a1414cc}
+/* 直排的原文 */
+#wen{position:fixed;z-index:44;right:22px;top:102px;pointer-events:none;background:linear-gradient(90deg,#f7efdfee,#f3e8d2ee);color:var(--ink);box-shadow:0 0 0 2px #2a2320cc,0 0 0 7px #f7efdfd0,0 0 0 8.5px #2a232080,0 14px 30px #0006;padding:20px 15px 24px}
+#wen p{writing-mode:vertical-rl;font:400 35px/1.48 var(--t);letter-spacing:.07em;max-height:min(66vh,14.6em)}#wen b{font-weight:400;color:var(--acc);text-emphasis:filled circle var(--acc);-webkit-text-emphasis:filled circle var(--acc);text-emphasis-position:right over}
+#wen.in{animation:wen .8s ease-out}@keyframes wen{from{opacity:0;transform:translateY(-14px)}}
+body:has(#panel:not([hidden])) #panel{top:auto;bottom:calc(26px + var(--safe));right:22px}
+body:has(#end:not([hidden])) #wen,body:has(#sheet:not([hidden])) #wen{display:none}
+/* 太陽太刺眼 */
+#glare{position:fixed;inset:0;z-index:20;pointer-events:none;background:radial-gradient(circle at 50% 18%,#fffdf0 0,#fff6d6e8 26%,#ffeebcb0 52%,#ffe9a870 100%)}
+.rot{display:flex;gap:12px}
+/* 長條看板 */
+#panel.bd{width:min(300px,26vw)}.bd .q{display:grid;grid-template-columns:3em 1fr 4em;gap:9px;align-items:center;font-size:19px;line-height:1.3}.bd i{height:15px;background:#d9cab0;position:relative;overflow:hidden}.bd u{position:absolute;left:0;top:0;bottom:0;background:var(--acc);width:0}.bd b{font-size:20px;font-weight:400;text-align:right;white-space:nowrap}
+@media (max-height:700px) and (min-width:761px){#wen p{font-size:29px}#wen{top:92px;padding:14px 11px 18px}}
+@media (max-width:760px){
+ /* 手機畫面窄，原文改成橫的，貼在說明卡下面（高度由 main.js 算） */
+ #wen{right:9px;left:9px;top:190px;width:max-content;max-width:calc(100vw - 18px);margin:0 auto;padding:6px 13px 9px;box-shadow:0 0 0 1.5px #2a2320cc,0 6px 14px #0005;background:#f7efdff2}#wen p{writing-mode:horizontal-tb;font-size:21px;line-height:1.6;letter-spacing:.05em;max-height:none}#wen b{text-emphasis-position:under right}
+ body:has(#panel:not([hidden])) #panel{right:auto;left:10px;bottom:calc(170px + var(--safe));width:210px}
+ .rot .btn{padding:8px 18px 10px}
+}
+body:has(.rot) #tray{bottom:calc(112px + var(--safe))}

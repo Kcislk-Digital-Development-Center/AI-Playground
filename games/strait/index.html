@@ -7,29 +7,35 @@
 <link rel="stylesheet" href="../../lib/leaflet.css">
 <link rel="stylesheet" href="../../shared/pg.css">
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="fonts-fix.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="map"></div>
-<canvas id="fx" aria-hidden="true"></canvas>
-<canvas id="tint" aria-hidden="true"></canvas>
-<div id="scroll" aria-hidden="true"><i class="rod"></i><canvas id="look"></canvas><i class="rod"></i></div>
-<div id="when"></div>
-<nav id="corner">
-  <button id="bSnd"></button><button id="bRe"></button><button id="bT"></button><a id="bHome" href="../../index.html"></a>
+<canvas id="cv" aria-label="帆船的甲板和四周的海"></canvas>
+<section id="chart" hidden aria-label="海圖"><div id="map"></div><canvas id="ink"></canvas></section>
+<nav id="hud" aria-label="選單">
+  <button id="b-sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path class="w" d="M16 9c1.6 1.6 1.6 4.4 0 6M18.4 6.6c3 3 3 7.8 0 10.8"/><path class="m" d="M16 9.5l5 5m0-5l-5 5"/></svg><span></span></button>
+  <button id="b-again"><svg viewBox="0 0 24 24"><path class="w" d="M5 12a7 7 0 1 0 2.2-5.1M7.5 3v4.3h4.3"/></svg><span></span></button>
+  <button id="b-teacher"><svg viewBox="0 0 24 24"><path class="w" d="M4 5h6c1.2 0 2 .8 2 2v12c0-1-.8-1.6-2-1.6H4zM20 5h-6c-1.2 0-2 .8-2 2v12c0-1 .8-1.6 2-1.6h6z"/></svg><span></span></button>
+  <a id="b-home" href="../../index.html"><svg viewBox="0 0 24 24"><path class="w" d="M4 11l8-7 8 7M6.5 9.5V20h11V9.5"/></svg><span></span></a>
 </nav>
-<canvas id="compass" aria-hidden="true"></canvas>
-<div id="gear"></div>
-<div id="big" aria-hidden="true"></div>
-<div id="dock"><div id="acts"></div><div id="talk" role="status" aria-live="polite"><p></p></div></div>
-<section id="title" class="sheet"><canvas id="ttl"></canvas><div class="intro"><button id="go" class="tag main"></button></div></section>
-<section id="months" class="sheet" hidden></section>
-<section id="harbor" hidden><canvas id="hb" tabindex="0"></canvas></section>
-<section id="why" hidden><div id="wMon" role="group"></div><div id="wTog" role="group"></div></section>
-<section id="end" hidden></section>
-<div id="veil"></div>
-<noscript>這款遊戲需要開啟 JavaScript。</noscript>
+<div id="step" hidden></div>
+<section id="guide" hidden aria-live="polite"><p class="a"><small id="g-now"></small><span id="g-do"></span></p><p class="w"><small id="g-ask"></small><span id="g-why"></span></p></section>
+<section id="helm" hidden><canvas id="dial" width="440" height="440"></canvas><p id="h-say"></p><button id="h-l" class="tl"></button><button id="h-r" class="tl"></button><div id="stick" hidden><i></i><small></small></div></section>
+<div id="line" hidden aria-hidden="true"></div>
+<div id="gauge" hidden><canvas width="260" height="420"></canvas></div>
+<div id="tray" hidden></div>
+<p id="big" hidden aria-live="polite"></p>
+<section id="say" hidden aria-live="polite"><canvas id="face" width="200" height="200" aria-hidden="true"></canvas><div><p id="who"></p><p id="text"></p></div><i class="nx" aria-hidden="true"></i></section>
+<button id="act" class="go" hidden></button><button id="skip" hidden></button>
+<section id="title">
+  <h1></h1><div id="t-intro"></div>
+  <div class="b"><button id="start" class="go"></button><button id="t-why" class="lnk"></button></div>
+  <h2 id="t-part"></h2><div id="parts"></div>
+  <small id="t-from"></small>
+</section>
+<section id="end" hidden><div class="in"></div></section>
+<section id="sheet" hidden role="dialog" aria-modal="true"><div class="in"></div></section>
+<noscript>這個遊戲需要開啟瀏覽器的 JavaScript。</noscript>
 <script src="../../lib/leaflet.js"></script>
 <script src="../../shared/pg.js"></script><script src="../../shared/tech-data.js"></script>
 <script src="coast.js"></script>
@@ -37,7 +43,6 @@
 <script src="teacher.js"></script>
 <script src="art.js"></script>
 <script src="sound.js"></script>
-<script src="harbor.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

@@ -9,7 +9,7 @@
 .pgt .big{font-size:20px;font-weight:700;color:#123c38;line-height:1.6}
 .pgt button{font-size:16px;font-weight:700;cursor:pointer;border:0;border-radius:4px;padding:9px 16px;background:#00695f;color:#fff}
 .pgt button:hover{background:#005049}.pgt button:focus-visible,.pgt a:focus-visible,.pgt summary:focus-visible{outline:3px solid #e8a33c;outline-offset:2px}
-.pgt .x{position:sticky;top:0;float:right;background:#123c38;width:44px;height:44px;padding:0;font-size:22px;line-height:44px}
+.pgt .x{position:sticky;top:0;float:right;background:#123c38;width:44px;height:44px;padding:0;text-align:center;font-size:22px;line-height:44px}
 .pgt details{border-top:1px solid #d9cfba;padding:10px 0}.pgt details:last-of-type{border-bottom:1px solid #d9cfba}
 .pgt summary{cursor:pointer;font-weight:700;color:#123c38}
 .pgt pre{white-space:pre-wrap;word-break:break-word;font:15.5px/1.7 "Microsoft JhengHei",sans-serif;background:#fff;border:1px solid #d9cfba;padding:14px;margin:10px 0}

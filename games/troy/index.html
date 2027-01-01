@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<canvas id="scene" aria-hidden="true"></canvas>
+<canvas id="cv" aria-label="特洛伊城外的 3D 地圖"></canvas>
 <canvas id="vase" aria-hidden="true"></canvas>
 <nav id="hud" aria-label="選單">
   <button id="b-sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path class="w" d="M16 9c1.6 1.6 1.6 4.4 0 6M18.4 6.6c3 3 3 7.8 0 10.8"/><path class="m" d="M16 9.5l5 5m0-5l-5 5"/></svg><span>聲音</span></button>
@@ -19,21 +19,27 @@
   <a id="b-home" href="../../index.html"><svg viewBox="0 0 24 24"><path class="w" d="M4 11l8-7 8 7M6.5 9.5V20h11V9.5"/></svg><span>回遊樂場</span></a>
 </nav>
 <main>
-  <section id="title">
-    <h1></h1>
-    <p></p>
-    <div><button id="start" class="go"></button><button id="t-sheet" class="lnk"></button></div>
-  </section>
-  <section id="band" hidden aria-live="polite"><p id="who"></p><p id="text"></p><div id="choices"></div><i id="next" aria-hidden="true"></i></section>
-  <section id="map" hidden aria-label="選擇要去的地方"><p id="mapq"></p><div id="metopes"></div></section>
-  <section id="stamp" hidden><div class="sherd big" id="ssherd"></div><div class="sq"><p id="sctx"></p><h2 id="sask"></h2><div id="seals"></div></div></section>
-  <section id="claim" hidden aria-live="polite"><b id="cwho"></b><p id="csay"></p><i class="nx" aria-hidden="true"></i></section>
-  <section id="act" hidden><h2 id="aask"></h2><div id="abox"></div></section>
+  <div id="tags"></div><div id="toasts" aria-live="polite"></div>
+  <section id="sun" hidden><svg viewBox="0 0 120 62" aria-hidden="true"></svg><p><b id="s-t"></b><span id="s-l"></span></p></section>
+  <button id="b-clue" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l7-1.500 8 3-1 9-6 6.500-9-4z"/></svg><span></span><b></b></button>
+  <p id="tip" hidden role="status"></p><p id="big" hidden aria-live="polite"></p>
+  <div id="hold" hidden aria-hidden="true"><i></i></div>
+  <button id="act" hidden></button><button id="skip" hidden></button>
+  <div id="stick" hidden aria-hidden="true"><i></i></div>
+  <section id="meter" hidden aria-live="polite"></section>
+  <section id="say" hidden aria-live="polite"><p id="who"></p><p id="text"></p><div id="opts"></div><i class="nx" aria-hidden="true"></i></section>
+  <section id="stamp" hidden><div id="ssherd"></div><div class="sq"><p id="sctx"></p><h2 id="sask"></h2><div id="seals"></div></div></section>
   <section id="cmp" hidden aria-live="polite"><p id="c-who"></p><p id="c-text"></p><div id="c-rows"></div><div id="c-nav"></div></section>
-  <div id="tray" hidden aria-label="你手上的陶片"></div>
 </main>
+<section id="title">
+  <h1></h1>
+  <p></p>
+  <div><button id="start" class="go"></button><button id="t-sheet" class="lnk"></button></div>
+  <small id="from"></small>
+</section>
+<section id="book" hidden role="dialog" aria-modal="true"><div class="in"></div></section>
 <section id="end" hidden><div class="in"></div></section>
-<section id="sheet" hidden role="dialog" aria-modal="true" aria-label="準備單"><div class="in"></div></section>
+<section id="sheet" hidden role="dialog" aria-modal="true"><div class="in"></div></section>
 <script src="../../shared/pg.js"></script><script src="../../shared/tech-data.js"></script>
 <script src="../../lib/ink-full.js"></script>
 <script src="../../lib/rpg-engine.js"></script>

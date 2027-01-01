@@ -26,6 +26,7 @@ window.Scenes = (() => {
   // ── 陶片上的小圖（也用在特寫）── 範圍約 -100~100
   const art = {
     patrol(t) { A.at(-20, 104, .24, () => A.horse(0, 0, 1, { t })); for (let i = 0; i < 3; i++) { A.path(() => A.c.arc(-14, -16, 22 + i * 15 + (t * 14 % 15), -.9, .5)); A.line('white', 4 - i) } W.patrol(-74, 92, 1.12, { t, shield: 0, pose: { a1: [150, 40] } }) },
+    clank(t) { rect(16, -120, 74, 240, 'ink'); for (const x of [34, 53, 72]) A.seg('inc', 2.5, x, -120, x, 74); rect(16, 60, 74, 12, 'red'); W.guard(-40, 176, 2.7, { t, shield: 0, hand: () => 0, pose: { head: 8, a1: [96, 30] } }); for (let i = 0; i < 3; i++) { A.path(() => A.c.arc(-2, -44, 24 + i * 15 + (t * 14 % 15), -.8, .8)); A.line('white', 4 - i) } },
     seam(t) { rect(-120, -120, 240, 240, 'ink'); for (let i = -3; i < 4; i++) A.seg('inc', 2.5, -120, i * 34 + 6, 120, i * 34 - 6); A.c.save(); A.c.rotate(-.03); A.path(() => A.c.rect(-52, -46, 108, 92)); A.line('white', 6); A.c.globalAlpha = .5 + .4 * sin(t * 3); A.path(() => { A.c.moveTo(52, 46); A.c.quadraticCurveTo(58, 74, 50, 88); A.c.quadraticCurveTo(42, 74, 48, 46) }); A.fill('white'); A.c.globalAlpha = 1; for (const [a, b] of [[-40, -34], [44, -34], [-40, 34], [44, 34]]) { A.disc(a, b, 6); A.fill('red') } A.c.restore() },
     feel(t) { rect(-120, -120, 240, 240, 'dk'); A.path(() => A.c.rect(-30, -60, 100, 120)); A.line('w2', 4); W.guard(-150, 160, 3, { t, shield: 0, hand: () => 0, pose: { a1: [96, 4] } }) },
     prints(t) { A.at(40, -8, .34, () => { A.c.translate(0, 80); A.horse(0, 0, 1, { t }) }); rect(-120, 20, 240, 100, 'w1', .8); for (let i = 0; i < 6; i++) foot(-88 + i * 25, 52 + (i % 2) * 22, 1.1) },
@@ -38,7 +39,7 @@ window.Scenes = (() => {
     water(t) { rect(-120, 78, 240, 50, 'w1', .8); for (const [x, y, s] of [[-58, 74, .82], [58, 74, .82], [0, 90, 1.02]]) A.jar(x, y, s, { water: 1 }) },
     waterHear(t) { W.woman(-40, 96, 1.75, { t, ph: 2.6, pose: { a1: [70, 40], a2: [40, 40] } }); A.jar(40, 92, .86, { water: 0 }) },
     specks(t) { A.island(6, 20, .32, { k: 'w2' }); A.sea(-120, 120, 22, 90, t, { rows: 3 }); for (let i = 0; i < 4; i++) { A.disc(-66 + i * 9, 14 - i * 1.4, 3.4); A.fill('ink') } for (let i = 0; i < 5; i++) A.seg('white', 3, -70 + i * 34, 40 + (i % 2) * 14, -50 + i * 34, 40 + (i % 2) * 14) },
-    masts(t) { A.sunDisc(20, -26, 34, t); A.island(4, 26, .38, { k: 'ink', masts: 7 }); A.sea(-120, 120, 28, 90, t, { rows: 3 }) },
+    masts(t) { A.sunDisc(20, -26, 34, t); A.island(4, 26, .38, { k: 'ink', masts: 9 }); A.sea(-120, 120, 28, 90, t, { rows: 3 }) },
     lookout(t) { A.island(36, 24, .24, { k: 'w2' }); A.flame(36, 6, .3, t); W.elder(-46, 96, 1.6, { t, pose: { a1: [96, 8] } }) },
     echo(t) { A.at(6, 128, .27, () => A.horse(0, 0, 1, { t, spear: 1 })); for (let i = 0; i < 3; i++) { A.path(() => A.c.arc(-2, 4, 24 + i * 16 + (t * 16 % 16), 2.3, 4)); A.line('white', 4 - i) } },
     ladder(t) { W.boy(-62, 92, 1.7, { t, pose: { a1: [92, 10] } }); for (const q of [0, 1]) W.greek(24 + q * 46, 92, .92, { t, ph: q, shield: 0, spear: 0, pose: { ...A.swing(t * 3 + q, 20), a1: [150, 10] } }); A.seg('ink', 4, -4, -10, 96, -18); A.seg('ink', 4, -4, 2, 96, -6); for (let i = 0; i < 8; i++) A.seg('ink', 3, 2 + i * 12, -10 - i, 2 + i * 12, 2 - i) },
