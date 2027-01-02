@@ -2,24 +2,27 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="../shared/icon.svg"><title>技術查詢總表｜AI 教學遊樂場</title>
-<meta name="description" content="做網頁教材會用到的技術和套件：各做什麼、可以怎麼教、怎麼跟 AI 說。">
+<link rel="icon" href="../shared/icon.svg"><title>技術總表｜AI 教學遊樂場</title>
+<meta name="description" content="六種教學遊戲各用什麼技術做，還有 72 項技術可以怎麼教、要注意什麼、怎麼跟 AI 說。">
 <link rel="stylesheet" href="../shared/hub-fonts.css"><link rel="stylesheet" href="tech.css">
 </head>
 <body>
-<header><a class="home" href="../index.html">AI 教學遊樂場</a><h1>技術查詢總表</h1>
-<p>不用學會寫，只要叫得出名字，AI 就知道該用什麼。每一項都有可以直接複製的說法。</p>
-<nav><a href="#find">查技術</a><a href="#works">每款遊戲用了什麼</a><a href="#mix">組成一段指令</a></nav></header>
+<header><a class="home" href="../index.html">AI 教學遊樂場</a><h1>技術總表</h1>
+<p>請 AI 做遊戲的時候，把技術的名字寫出來，它就不用自己猜。程式交給它寫，老師認得名字就夠了。</p>
+<nav><a href="#types">六種類型</a><a href="#find">查技術</a><a href="#works">每款遊戲用了什麼</a><a href="#mix">組成一段指令</a></nav></header>
 <main>
+<section id="types"><h2>六種類型，各用什麼做</h2><p class="lead">先看哪一種最接近你的課。點技術的名字會跳到說明；想做同一種，按「複製從零製作的指令」，把「我的課」那幾行換成你的內容。</p><div id="ty"></div>
+ <p class="all"><b>六種都要顧到：</b>遊戲裡的年代、數字和引文，自己查過一次。學生的姓名和照片不要放進去。圖片和音樂先確認可以用。發給學生以前，用手機打開玩一遍。</p></section>
 <section id="find">
+ <h2>查技術</h2>
  <aside><label class="q"><span>搜尋</span><input id="q" type="search" placeholder="例：影子、朗讀、地圖"></label>
-  <h2>我想做什麼</h2><div id="cats"></div>
+  <h3>我想做什麼</h3><div id="cats"></div>
   <label class="q"><span>我教的科目</span><select id="sub"></select></label>
   <label class="ck"><input type="checkbox" id="used"> 只看遊樂場裡用到的</label>
   <label class="ck"><input type="checkbox" id="dbl"> 只看雙擊就能玩的</label></aside>
  <div class="list"><p id="count" role="status"></p><table><thead><tr><th class="c1"><span class="vh">選取</span></th><th>名稱</th><th>做什麼</th><th>可以怎麼教</th><th>在哪裡看得到</th><th>學生怎麼打開</th></tr></thead><tbody id="rows"></tbody></table></div>
 </section>
-<section id="works"><h2>每款遊戲用了什麼</h2><p class="lead">先玩，再看它是用什麼做的。想做同一類的遊戲，複製「從零製作」的指令，把「我的課」那幾行換掉，貼給 Codex 或 Claude 的桌面版，它才能在你的電腦裡建立檔案。</p><div id="wk"></div></section>
+<section id="works"><h2>每款遊戲用了什麼</h2><p class="lead">點開一款，就看得到每項技術在裡面做什麼。從零製作的指令要貼給 Codex 或 Claude 的桌面版，它才能在你的電腦裡建立檔案。</p><div id="wk"></div></section>
 <section id="mix"><h2>組成一段指令</h2><p class="lead">在總表勾選技術，填好你的課，再複製整段貼給 Codex 或 Claude 的桌面版。</p>
  <div class="mx"><form onsubmit="return false"><div id="pick"></div>
   <label><span>科目與年級</span><input id="f-subject" placeholder="例：自然，國中八年級"></label>
@@ -29,7 +32,7 @@
   <button class="go" id="copymix">複製整段指令</button></form><pre id="out" tabindex="0" aria-label="組好的指令"></pre></div></section>
 </main>
 <div id="bar" hidden><p id="chosen"></p><button class="txt" id="clr">清除</button><a class="go" href="#mix">組成指令</a></div>
-<footer><p>版本與授權查證於 2026 年 12 月 31 日，之後可能更新。正式使用前，請點官網再看一次。</p><p><a href="../來源與授權.html">素材來源與授權</a></p></footer>
+<footer><p>版本查證於 2027 年 1 月 2 日，之後可能更新。正式使用前，請點官網再看一次。</p><p><a href="../來源與授權.html">素材來源與授權</a></p></footer>
 <script src="../shared/pg.js"></script><script src="../shared/tech-data.js"></script><script src="tech.js"></script>
 </body>
 </html>
