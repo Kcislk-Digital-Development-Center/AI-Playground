@@ -18,7 +18,7 @@ h1{font:400 clamp(110px,23vh,230px)/.9 "Title",var(--body);margin:0 0 .06em -.04
 .plate:hover{transform:translateY(-3px);background:#fff}.plate:active{transform:translateY(1px)}.plate small{display:block;font-size:17px;font-weight:500;margin-top:3px;color:#48606a}
 .plate svg{width:44px;height:44px;fill:none;stroke:var(--coral);stroke-width:2.6;stroke-linejoin:round;flex:none}#go-cam{background:var(--sun)}#go-cam:hover{background:#ffde6b}#go-cam svg{stroke:#0a3a4e}#go-cam small{color:#4b4a1e}
 .priv{font-size:17px;line-height:1.7;margin:16px 0 0;max-width:34em;text-shadow:0 1px 6px #06465a}
-#cam-msg{margin:8px 0 0;font-size:18px;font-weight:700;color:var(--sun);min-height:1.6em;text-shadow:0 1px 6px #06465a}
+#cam-msg small{display:block;font-size:14px;font-weight:400;line-height:1.5;color:#e6f2f0;overflow-wrap:anywhere}#cam-msg{margin:8px 0 0;font-size:18px;font-weight:700;color:var(--sun);min-height:1.6em;text-shadow:0 1px 6px #06465a}
 .tag{position:absolute;font:400 clamp(38px,6vh,60px)/1 var(--hand);left:84.5vw}.tag-up{top:27vh;color:#0a3a4e}.tag-dn{top:62vh;color:#fff}
 .tag::before{content:"";position:absolute;right:calc(100% + 10px);top:50%;width:4.2vw;border-top:3px solid currentColor;opacity:.7}
 
@@ -110,7 +110,7 @@ h1{font:400 clamp(110px,23vh,230px)/.9 "Title",var(--body);margin:0 0 .06em -.04
  #title .air{left:24px;bottom:calc(50% + 12vh)}h1{font-size:112px}#title .wet{left:20px;right:20px;width:auto;top:calc(50% + 12vh)}.plate{width:100%;font-size:22px;min-height:68px;padding:10px 18px}.choose{gap:10px}.priv{font-size:17px;line-height:1.55;margin-top:12px}.tag{left:auto;right:22px}.tag::before{display:none}.tag-up{top:32vh}.tag-dn{top:53vh}
  #slate,.by-cam #slate{left:10px;right:10px;width:auto;min-width:0;transform:translateY(130%);bottom:max(10px,env(safe-area-inset-bottom));padding:12px 14px 12px 42px}.playing #slate{transform:none}#line{font-size:23px}#cards{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-left:-28px}#cards button{max-height:86px;aspect-ratio:auto;height:84px}#cards kbd{display:none}
  #hud{left:6px;top:64px;bottom:auto;width:112px;transform:translateX(-120%)}.under #hud{transform:none}
- #hint{right:16px;left:16px;max-width:none;bottom:auto;top:calc(100dvh - 360px)}.by-cam #hint{bottom:auto}.by-cam #finder{right:12px;top:72px;bottom:auto;width:112px}#to-btn{right:12px;top:166px;bottom:auto;padding:5px 12px}#skip{top:72px;right:12px}
+ #hint{right:16px;left:16px;max-width:none;bottom:auto;top:calc(100dvh - 360px)}.by-cam #hint{bottom:auto}.by-cam #finder{right:12px;top:calc(var(--gb,64px) + 8px);bottom:auto;width:96px}#to-btn{right:118px;top:calc(var(--gb,64px) + 8px);bottom:auto;padding:5px 12px}#skip{top:72px;right:12px}
  #tools{right:8px;top:10px;gap:5px}#tools button,#tools a{height:44px;min-width:42px;padding:0 9px}#t-home .lg{display:none}#t-home .sm{display:inline}
  #notes ul{grid-template-columns:repeat(3,1fr)}#notes .bd{padding:18px 16px 20px}#notes img{height:88px}#notes li{font-size:20px}#notes .pl{font-size:22px}
  #why{left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));padding:10px 12px 10px}#why .cord{display:none}#w-line{font-size:21px;min-height:4.2em}#w-rows{grid-template-columns:1fr;gap:6px}.cd{min-height:60px;padding:3px 10px 3px 4px;gap:10px;border-width:2px}.pic{width:52px;height:52px}.cd b{font-size:18px}.cd small{font-size:19px;min-height:0}.cd em{right:auto;left:-4px;top:-8px;font-size:14px;padding:4px 7px;transform:rotate(-4deg)}#w-nav{margin-top:9px;gap:8px}#w-nav .hot{width:100%}.sets button,#w-nav .back{padding:6px 9px;font-size:16px}.redo{margin:22px 18px 0;padding:14px 16px}.redo p{font-size:23px}
@@ -167,4 +167,5 @@ h1{font:400 clamp(110px,23vh,230px)/.9 "Title",var(--body);margin:0 0 .06em -.04
 @media (prefers-reduced-motion:reduce){#marks .tap::before,#guide.new #g-do{animation:none}}
 
 #slate:has(#line:empty):has(#acts button):not(:has(#cards button)){padding:14px 18px}#slate:has(#line:empty):has(#acts button):not(:has(#cards button)) :is(#line,.cord){display:none}#slate:has(#line:empty):has(#acts button):not(:has(#cards button)) #acts{margin:0}
+@media (max-width:600px){.tag{display:none}}/* 手機上放不下，會壓到船和按鈕 */
 @media (max-width:900px) and (max-height:700px){#title .air{top:52px}h1{font-size:64px}h1:lang(en){font-size:46px}#title .air .sub{font-size:18px}.story{font-size:15px;line-height:1.45}#title .priv{font-size:14px;line-height:1.45}}
